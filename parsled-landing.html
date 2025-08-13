@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>pars.led — صفحه فرود + مینی CMS + ابزارها</title>
+<style>
+  :root { --brand:#165E3D; --accent:#8A2BE2; --bg:#f6f6f6; }
+  *{box-sizing:border-box} html,body{margin:0;padding:0;font-family:Tahoma,Segoe UI,Arial,sans-serif;background:var(--bg);color:#111}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 16px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:14px;border:1px solid #ddd;background:#fff;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .btn.brand{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .chip{padding:6px 10px;border:1px solid #ddd;border-radius:999px;font-size:12px;background:#fff}
+  .card{border:1px solid #e6e6e6;background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+  header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(6px);background:rgba(255,255,255,.86);border-bottom:1px solid #eee;z-index:50}
+  header .brand-dot{width:34px;height:34px;border-radius:12px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+  .hero-img{aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid #eee;background:#fafafa}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .section{padding:40px 0}
+  .title{color:var(--brand);font-weight:900}
+  .pill{font-size:12px;background:#f2f2f2;border:1px solid #e6e6e6;padding:3px 8px;border-radius:8px}
+  input,select,textarea{padding:10px 12px;border-radius:12px;border:1px solid #ddd;background:#fff}
+  input[type="checkbox"]{border-radius:6px}
+  .muted{color:#666;font-size:12px}
+  .kpi{padding:14px;border:1px solid #eee;border-radius:14px;background:#fafafa;text-align:center}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .space{height:6px}
+  .hidden{display:none !important}
+  .badge{font-size:11px;border:1px solid #ddd;border-radius:999px;padding:4px 8px;background:#fff}
+  .danger{color:#BD1E1E}
+  .success{color:#0F7A48}
+</style>
+</head>
+<body>
+<header>
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;">
+    <div class="row">
+      <div class="brand-dot">P</div>
+      <div>
+        <div class="title" style="font-size:20px">pars.led</div>
+        <div class="muted">نور حرفه‌ای • کشت هوشمند</div>
+      </div>
+    </div>
+    <nav class="row muted" style="font-size:14px">
+      <a href="#content" class="pill">کتابخانه</a>
+      <a href="#lead" class="pill">دریافت هدیه</a>
+      <a href="#tools" class="pill">ابزارها</a>
+      <a href="#quiz" class="pill">مسابقه</a>
+    </nav>
+    <div id="adminBox" class="row">
+      <input id="adminPass" placeholder="رمز: parsled"/>
+      <button class="btn" id="adminLogin">ورود ادمین</button>
+      <button class="btn hidden" id="adminLogout">خروج</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container grid grid-2">
+    <div>
+      <h1 class="title" style="font-size:34px;line-height:1.25">رشد سریع‌تر و پربارتر با LED —
+        <span style="display:block;color:var(--accent)">هدیه رایگان همین حالا!</span>
+      </h1>
+      <p class="muted" style="font-size:14px">راهنمای رایگان، چک‌لیست تعاملی، ماشین‌حساب نور و مسابقه تشخیص مشکل گیاه. شماره یا ایمیل‌تان را ثبت کنید تا همه را دانلود/استفاده کنید.</p>
+      <a class="btn primary" href="#lead">دریافت رایگان</a>
+      <div class="space"></div>
+      <div class="row">
+        <span class="chip">دانلود PDF</span>
+        <span class="chip">ابزارهای آنلاین</span>
+        <span class="chip">مسابقه با جایزه</span>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="hero-img card">
+        <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?q=80&w=1600&auto=format&fit=crop" alt="plants under LED"/>
+      </div>
+      <div class="card" style="position:absolute;left:10px;bottom:-12px;padding:8px 12px">
+        نصب و مشاوره رایگان برای خریداران تجهیزات منتخب
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="content" class="section" style="background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee">
+  <div class="container">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2 class="title" style="font-size:22px;margin:0">کتابخانه محتوا</h2>
+      <div class="row">
+        <input id="search" placeholder="جستجو..."/>
+        <select id="filterType">
+          <option value="all">همه</option>
+          <option value="pdf">PDF</option>
+          <option value="video">ویدئو</option>
+          <option value="article">مقاله</option>
+          <option value="checklist">چک‌لیست</option>
+          <option value="tool">ابزار</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="adminAdder" class="card hidden" style="padding:14px;margin-bottom:14px;background:#FFF9E6">
+      <div style="font-weight:700;margin-bottom:6px">افزودن مورد جدید (ادمین)</div>
+      <div class="grid grid-3">
+        <input id="adTitle" placeholder="عنوان"/>
+        <select id="adType">
+          <option value="pdf">PDF</option><option value="video">ویدئو</option><option value="article">مقاله</option><option value="checklist">چک‌لیست</option><option value="tool">ابزار</option>
+        </select>
+        <input id="adURL" placeholder="لینک/URL" value="#"/>
+        <input id="adCover" placeholder="کاور (اختیاری)"/>
+        <input id="adTags" placeholder="برچسب‌ها با , " value="LED,آموزش"/>
+        <input id="adDesc" placeholder="توضیحات"/>
+      </div>
+      <div class="space"></div>
+      <button class="btn brand" id="adAdd">افزودن</button>
+      <button class="btn" id="adClear">پاک‌سازی</button>
+    </div>
+
+    <div id="cards" class="grid grid-3"></div>
+  </div>
+</section>
+
+<section id="lead" class="section" style="background:linear-gradient(135deg,#fff,#f0f0f0);border-bottom:1px solid #eee">
+  <div class="container grid grid-2">
+    <div>
+      <h2 class="title" style="font-size:22px">هدیه رایگان pars.led</h2>
+      <ul class="muted">
+        <li>PDF «۷ راز رشد سریع‌تر و پربارتر با LED»</li>
+        <li>چک‌لیست شروع + نسخه تعاملی</li>
+        <li>ماشین‌حساب نوردهی (PPF/PPFD/DLI)</li>
+        <li>دسترسی به مسابقه تشخیص مشکل گیاه</li>
+      </ul>
+      <div class="muted">تا کنون <span id="leadsCount">0</span> نفر ثبت‌نام کرده‌اند.</div>
+    </div>
+    <form id="leadForm" class="card" style="padding:16px">
+      <div class="grid grid-2">
+        <input id="lfName" placeholder="نام (اختیاری)"/>
+        <input id="lfPhone" placeholder="شماره موبایل"/>
+        <input id="lfEmail" class="grid-span" placeholder="ایمیل (اختیاری)" style="grid-column:1/-1"/>
+      </div>
+      <div class="space"></div>
+      <label class="row muted" style="font-size:13px"><input type="checkbox" id="lfAgree" checked/> با سیاست حریم خصوصی موافقم.</label>
+      <div class="space"></div>
+      <button class="btn primary" id="lfSubmit">دریافت لینک‌ها</button>
+      <div class="row muted" style="justify-content:space-between;margin-top:8px">
+        <a href="#" class="muted">مشاهده سیاست حریم خصوصی</a>
+        <button type="button" class="btn" id="exportCSV">دریافت CSV مشتریان</button>
+      </div>
+      <div class="muted" style="margin-top:6px">* برای اتصال به ایمیل/CRM، اکشن فرم را به سرویس‌هایی مثل Formspree/Web3Forms/Zapier متصل کنید.</div>
+    </form>
+  </div>
+</section>
+
+<section id="tools" class="section">
+  <div class="container">
+    <h2 class="title" style="font-size:22px">ابزارهای تعاملی</h2>
+    <div class="space"></div>
+
+    <div id="checklist" class="card" style="padding:16px">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div style="font-weight:700">چک‌لیست شروع کشت</div>
+        <div class="muted">قابل ویرایش و ذخیره در مرورگر شما</div>
+      </div>
+      <div class="grid grid-2">
+        <div id="checklistItems"></div>
+        <textarea id="checklistText" style="min-height:180px"></textarea>
+      </div>
+    </div>
+
+    <div class="space"></div>
+
+    <div id="calc" class="card" style="padding:16px">
+      <div style="font-weight:700;margin-bottom:8px">ماشین‌حساب نوردهی (PPF/PPFD/DLI)</div>
+      <div class="grid grid-3">
+        <label class="grid"><span class="muted">مساحت کشت (m²)</span><input id="area" type="number" step="0.1" value="1.0"></label>
+        <label class="grid"><span class="muted">PPFD هدف (µmol/m²/s)</span><input id="ppfd" type="number" step="50" value="600"></label>
+        <label class="grid"><span class="muted">ساعت نوردهی/روز</span><input id="hours" type="number" step="1" value="18"></label>
+        <label class="grid"><span class="muted">بهره‌وری چراغ (µmol/J)</span><input id="eff" type="number" step="0.1" value="2.4"></label>
+        <label class="grid"><span class="muted">خروجی هر پنل (µmol/s)</span><input id="fixture" type="number" step="50" value="600"></label>
+      </div>
+      <div class="grid grid-3" style="margin-top:8px;text-align:center">
+        <div class="kpi"><div class="muted">PPF موردنیاز (µmol/s)</div><div id="kPPF" class="title" style="font-size:24px">-</div></div>
+        <div class="kpi"><div class="muted">توان تقریبی (W)</div><div id="kWatts" class="title" style="font-size:24px">-</div></div>
+        <div class="kpi"><div class="muted">DLI (mol/m²/day)</div><div id="kDLI" class="title" style="font-size:24px">-</div></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="badge">تعداد پنل پیشنهادی: <b id="kFixtures">-</b></span></div>
+      <div class="muted" style="margin-top:6px">* نتایج تقریبی است. یکنواختی نور، فاصله تا کانوپی و بازتاب‌دهی محیط را لحاظ کنید.</div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="section" style="background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee">
+  <div class="container">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h2 class="title" style="font-size:22px;margin:0">مسابقه تشخیص مشکل گیاه</h2>
+      <span class="badge">جایزه: کد تخفیف ویژه</span>
+    </div>
+    <div id="quizBox" class="card" style="padding:16px"></div>
+  </div>
+</section>
+
+<footer class="section" style="border-top:1px solid #eee">
+  <div class="container grid grid-3">
+    <div>
+      <div class="title">pars.led</div>
+      <p class="muted">ارائه‌دهنده تجهیزات رشد گیاه، نور LED و آموزش عملی کشت. نصب و مشاوره رایگان برای خریدهای منتخب.</p>
+    </div>
+    <div>
+      <div style="font-weight:700;margin-bottom:6px">دسترسی سریع</div>
+      <ul class="muted">
+        <li><a href="#content">کتابخانه محتوا</a></li>
+        <li><a href="#lead">دریافت هدیه</a></li>
+        <li><a href="#tools">ابزارها</a></li>
+        <li><a href="#quiz">مسابقه</a></li>
+      </ul>
+    </div>
+    <div class="muted">
+      <div style="font-weight:700;margin-bottom:6px">قوانین و حریم خصوصی</div>
+      اطلاعات تماس فقط برای ارسال محتوای رایگان، پیشنهادات و پشتیبانی استفاده می‌شود. لغو اشتراک در هر زمان با یک کلیک.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Utilities ----
+const $ = (sel, el=document) => el.querySelector(sel);
+const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+const uid = () => Math.random().toString(36).slice(2,9);
+const todayISO = () => new Date().toISOString();
+const save = (k,v)=> localStorage.setItem(k, JSON.stringify(v));
+const load = (k,f)=> { try{ return JSON.parse(localStorage.getItem(k)) ?? f } catch{ return f } };
+
+// ---- CMS Data ----
+let items = load('parsled_items', [
+  {id:uid(), title:'۷ راز رشد سریع‌تر و پربارتر گیاهان با نور LED', type:'pdf', url:'#', cover:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop', description:'راهنمای رایگان انتخاب شدت و طیف نور، فاصله، تایمر و نکات حرفه‌ای.', tags:['LED','آموزش','PDF'], createdAt: todayISO()},
+  {id:uid(), title:'چک‌لیست شروع کشت خانگی (PDF و نسخه تعاملی)', type:'checklist', url:'#checklist', cover:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop', description:'هرآنچه برای شروع لازم دارید + تیک‌زدن آنلاین و ذخیره‌سازی.', tags:['چک‌لیست','شروع'], createdAt: todayISO()},
+  {id:uid(), title:'ماشین‌حساب نوردهی (PPFD/PPF/DLI)', type:'tool', url:'#calc', cover:'https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?q=80&w=1200&auto=format&fit=crop', description:'محاسبه توان تقریبی، DLI و تعداد پنل‌ها.', tags:['ماشین‌حساب','نور'], createdAt: todayISO()},
+  {id:uid(), title:'مسابقه تشخیص مشکل گیاه (کوئیز)', type:'tool', url:'#quiz', cover:'https://images.unsplash.com/photo-1446071103084-c257b5f70672?q=80&w=1200&auto=format&fit=crop', description:'بازی کن، امتیاز بگیر و جایزه ببر!', tags:['مسابقه','کوئیز'], createdAt: todayISO()},
+]);
+function persist(){ save('parsled_items', items); }
+const typeLabel = t => t==='pdf'?'PDF': t==='video'?'ویدئو': t==='article'?'مقاله': t==='checklist'?'چک‌لیست':'ابزار';
+
+// ---- Render cards ----
+const cardsEl = $('#cards');
+const searchEl = $('#search');
+const filterEl = $('#filterType');
+function renderCards(){
+  const q = (searchEl.value||'').trim();
+  const ft = filterEl.value;
+  cardsEl.innerHTML = '';
+  items.filter(it=> (ft==='all'||it.type===ft) && (it.title+it.description+it.tags.join(' ')).includes(q)).forEach(it=>{
+    const art = document.createElement('article');
+    art.className = 'card';
+    art.style.overflow='hidden';
+    art.innerHTML = `
+      <a href="${it.url}" class="block" style="display:block;aspect-ratio:16/9;background:#f0f0f0;overflow:hidden">
+        <img src="${it.cover}" alt="${it.title}" style="width:100%;height:100%;object-fit:cover"/>
+      </a>
+      <div style="padding:12px">
+        <div class="row" style="justify-content:space-between">
+          <span class="badge">${typeLabel(it.type)}</span>
+          <span class="muted">${new Date(it.createdAt).toLocaleDateString('fa-IR')}</span>
+        </div>
+        <div style="font-weight:700;margin-top:6px">${it.title}</div>
+        <div class="muted" style="margin-top:4px">${it.description||''}</div>
+        <div class="row" style="margin-top:6px">${it.tags.map(t=>`<span class="badge">#${t}</span>`).join('')}</div>
+        <div class="row" style="margin-top:8px">
+          <a class="btn brand" href="${it.url}">نمایش</a>
+          <button class="btn danger ${window.isAdmin? '' : 'hidden'}" data-remove="${it.id}">حذف</button>
+        </div>
+      </div>`;
+    cardsEl.appendChild(art);
+  });
+  $$('[data-remove]').forEach(btn=> btn.onclick = () => {
+    if(confirm('حذف این مورد؟')){ items = items.filter(x=> x.id!==btn.dataset.remove); persist(); renderCards(); }
+  });
+}
+searchEl.oninput = filterEl.onchange = renderCards;
+
+// ---- Admin ----
+const adminAdder = $('#adminAdder');
+window.isAdmin = load('parsled_admin', false);
+const adminPass = $('#adminPass'), adminLogin = $('#adminLogin'), adminLogout = $('#adminLogout');
+function updateAdminUI(){
+  adminAdder.classList.toggle('hidden', !window.isAdmin);
+  adminLogout.classList.toggle('hidden', !window.isAdmin);
+  adminLogin.classList.toggle('hidden', window.isAdmin);
+  if(window.isAdmin) save('parsled_admin', true); else save('parsled_admin', false);
+  renderCards();
+}
+adminLogin.onclick = ()=>{
+  if((adminPass.value||'')==='parsled'){ window.isAdmin = true; alert('وارد شدید.'); updateAdminUI(); }
+  else alert('رمز عبور نادرست است: parsled');
+};
+adminLogout.onclick = ()=>{ window.isAdmin = false; updateAdminUI(); };
+$('#adAdd').onclick = ()=>{
+  const title = $('#adTitle').value.trim(), type=$('#adType').value, url=$('#adURL').value.trim()||'#';
+  const cover = $('#adCover').value.trim() || 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop';
+  const tags = ($('#adTags').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const description = $('#adDesc').value.trim();
+  if(title.length<2){ alert('عنوان کوتاه است'); return; }
+  items = [{id:uid(), title, type, url, cover, description, tags, createdAt: todayISO()}, ...items];
+  persist(); renderCards(); alert('افزوده شد.');
+};
+$('#adClear').onclick = ()=> { ['adTitle','adURL','adCover','adTags','adDesc'].forEach(id=> $( '#'+id).value=''); $('#adType').value='pdf'; };
+
+// ---- Leads ----
+let leads = load('parsled_leads', []);
+function persistLeads(){ save('parsled_leads', leads); $('#leadsCount').textContent = leads.length; }
+persistLeads();
+const phoneOk = p => /^0?9\d{9}$/.test((p||'').trim());
+const emailOk = e => !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+$('#lfSubmit').onclick = e => {
+  e.preventDefault();
+  const name=$('#lfName').value, phone=$('#lfPhone').value, email=$('#lfEmail').value, agree=$('#lfAgree').checked;
+  if(!(phoneOk(phone) || emailOk(email)) || !agree){ alert('شماره معتبر یا ایمیل وارد کنید و با قوانین موافقت کنید.'); return; }
+  leads = [{id:uid(), name, phone, email, source:'landing', createdAt: todayISO()}, ...leads];
+  persistLeads();
+  alert('ثبت شد! لینک دانلود در کتابخانه موجود است و ایمیل/شماره برای ارسال به‌روزرسانی ذخیره شد.');
+  $('#leadForm').reset();
+};
+$('#exportCSV').onclick = ()=>{
+  const rows = [['name','phone','email','source','createdAt'], ...leads.map(l=>[l.name,l.phone,l.email,l.source,l.createdAt])];
+  const csv = rows.map(r=> r.map(x=> `"${(x??'').toString().replaceAll('"','""')}"`).join(',')).join('\\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,%EF%BB%BF' + encodeURIComponent(csv);
+  a.download = 'parsled-leads-'+Date.now()+'.csv';
+  a.click();
+};
+
+// ---- Checklist ----
+const CL_KEY = 'parsled_checklist_text';
+const defaultList = '• چراغ LED رشد\\n• تایمر\\n• فن گردش هوا\\n• کود پایه\\n• PH متر\\n• بذر/قلمه سالم';
+$('#checklistText').value = load(CL_KEY, defaultList);
+function parseList(t){ return t.split(/\\n|•/).map(s=>s.trim()).filter(Boolean); }
+function renderChecklist(){
+  const box = $('#checklistItems'); box.innerHTML='';
+  parseList($('#checklistText').value).forEach((txt,i)=>{
+    const id='chk_'+i;
+    const row=document.createElement('label');
+    row.className='row';
+    row.style.border='1px solid #eee'; row.style.borderRadius='12px'; row.style.padding='8px';
+    row.innerHTML=`<input type="checkbox" id="${id}"><span>${txt}</span>`;
+    box.appendChild(row);
+  });
+}
+$('#checklistText').oninput = ()=>{ save(CL_KEY, $('#checklistText').value); renderChecklist(); };
+renderChecklist();
+
+// ---- Calculator ----
+function recalc(){
+  const area=parseFloat($('#area').value)||0, ppfd=parseFloat($('#ppfd').value)||0, hours=parseFloat($('#hours').value)||0, eff=parseFloat($('#eff').value)||1, fixture=parseFloat($('#fixture').value)||1;
+  const PPF = area * ppfd; // µmol/s
+  const watts = PPF / eff; // W
+  const DLI = (ppfd * 3600 * hours) / 1e6; // mol/m2/day
+  const fixtures = Math.max(1, Math.ceil(PPF/fixture));
+  $('#kPPF').textContent = Math.round(PPF);
+  $('#kWatts').textContent = Math.round(watts);
+  $('#kDLI').textContent = DLI.toFixed(1);
+  $('#kFixtures').textContent = fixtures;
+}
+['area','ppfd','hours','eff','fixture'].forEach(id=> $('#'+id).oninput = recalc);
+recalc();
+
+// ---- Quiz ----
+const QUESTIONS = [
+  { q:'برگ‌ها زرد و رگبرگ‌ها سبز مانده‌اند؛ مشکل چیست؟', options:['کمبود نیتروژن','کلروز بر اثر کمبود آهن','سوختگی نوری','آبیاری بیش‌ازحد'], a:1, tip:'کلروز آهن معمولاً در برگ‌های جوان دیده می‌شود و رگبرگ‌ها سبز می‌مانند.' },
+  { q:'برگ‌ها به سمت بالا فنجانی شده‌اند و نوک‌ها سوخته‌اند؛ محتمل‌ترین دلیل؟', options:['شوری/EC بالا','کمبود پتاسیم','آفات شپشک آردآلود','کمبود فسفر'], a:0, tip:'تجمع نمک یا کوددهی بیش از حد باعث برگ‌سوختگی و تاخوردگی می‌شود.' },
+  { q:'لکه‌های زنگی روی برگ‌های پایینی همراه با ریزش؛ چیست؟', options:['کمبود منیزیم','قارچ لکه برگی','کمبود کلسیم','آبیاری کم'], a:1, tip:'الگوی لکه‌های قهوه‌ای/زنگی با هاله اغلب قارچی است.' },
+];
+let step=0; const answers=[];
+function renderQuiz(){
+  const el = $('#quizBox'); el.innerHTML='';
+  if(step<QUESTIONS.length){
+    const q = QUESTIONS[step];
+    const box = document.createElement('div');
+    box.innerHTML = `
+      <div class="muted">سوال ${step+1} از ${QUESTIONS.length}</div>
+      <div style="font-size:18px;margin:8px 0">${q.q}</div>
+      <div class="grid grid-2" id="opts"></div>
+      <div class="row" style="margin-top:8px;justify-content:space-between">
+        <div class="muted">راهنما: ${q.tip}</div>
+        <button class="btn primary hidden" id="nextBtn">بعدی</button>
+      </div>`;
+    el.appendChild(box);
+    const opts=$('#opts',box);
+    q.options.forEach((opt,i)=>{
+      const b=document.createElement('button'); b.className='btn'; b.textContent=opt;
+      b.onclick=()=>{ answers[step]=i; $$('#opts .btn',box).forEach(x=>x.classList.remove('brand')); b.classList.add('brand'); $('#nextBtn',box).classList.remove('hidden'); };
+      opts.appendChild(b);
+    });
+    $('#nextBtn',box).onclick = ()=>{ step++; renderQuiz(); };
+  } else {
+    const score = answers.filter((v,i)=> v===QUESTIONS[i].a).length;
+    el.innerHTML = `
+      <div class="grid grid-2">
+        <div class="card" style="padding:16px">
+          <div style="font-weight:700;margin-bottom:6px">نتیجه شما</div>
+          <div class="title" style="font-size:40px">${score} / ${QUESTIONS.length}</div>
+          <p class="muted">برای شرکت در قرعه‌کشی کد تخفیف، شماره خود را وارد کنید.</p>
+        </div>
+        <div class="card" style="padding:16px">
+          <div class="grid">
+            <input id="qName" placeholder="نام (اختیاری)"/>
+            <input id="qPhone" placeholder="شماره موبایل"/>
+            <button class="btn primary" id="qSubmit">شرکت در قرعه‌کشی</button>
+          </div>
+        </div>
+      </div>`;
+    $('#qSubmit').onclick = ()=>{
+      const name=$('#qName').value, phone=$('#qPhone').value;
+      if(!phoneOk(phone)){ alert('شماره موبایل معتبر نیست'); return; }
+      leads = [{id:uid(), name, phone, email:'', source:'quiz', createdAt: todayISO()}, ...leads];
+      persistLeads(); alert('ثبت شد! برنده‌ها از طریق پیامک اعلام می‌شوند.');
+      $('#qName').value=''; $('#qPhone').value='';
+    };
+  }
+}
+renderQuiz();
+
+// ---- Init ----
+updateAdminUI();
+renderCards();
+</script>
+</body>
+</html>
